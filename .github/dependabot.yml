@@ -1,10 +1,13 @@
 version: 2
 updates:
+  # First Sunday of the month at 12:00
   # Only rclone itself: it pins the rest of the modules
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: daily
+      interval: cron
+      cronjob: "0 12 * * sun#1"
+      timezone: Europe/Paris
     allow:
       - dependency-name: github.com/rclone/rclone
     commit-message:
@@ -13,6 +16,11 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: cron
+      cronjob: "0 12 * * sun#1"
+      timezone: Europe/Paris
     commit-message:
       prefix: ci
+    groups:
+      actions:
+        update-types: ["minor", "patch"]
